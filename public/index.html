@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8">
+  <title>ניהול תלונות</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: right;
+    }
+    th {
+      background-color: #eee;
+    }
+  </style>
+</head>
+<body>
+  <h1>כניסת מנהל</h1>
+  <form id="loginForm">
+    <input type="password" id="password" placeholder="סיסמת מנהל" required>
+    <button type="submit">כניסה</button>
+  </form>
+
+  <div id="complaintsSection" style="display:none;">
+    <h2>כל התלונות</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>תחום</th>
+          <th>תוכן</th>
+          <th>תאריך</th>
+        </tr>
+      </thead>
+      <tbody id="complaintsTable"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const complaintsSection = document.getElementById('complaintsSection');
+    const complaintsTable = document.getElementById('complaintsTable');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const password = document.getElementById('password').value;
+
+      const res = await fetch('/admin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password })
+      });
+
+      if (res.ok) {
+        const complaints = await res.json();
+        complaintsSection.style.display = 'block';
+        complaintsTable.innerHTML = complaints.map(c => `
+          <tr>
+            <td>${c.category}</td>
+            <td>${c.message}</td>
+            <td>${new Date(c.createdAt).toLocaleString('he-IL')}</td>
+          </tr>
+        `).join('');
+      } else {
+        alert("סיסמה שגויה או שגיאה בגישה");
+      }
+    });
+  </script>
+</body>
+</html>

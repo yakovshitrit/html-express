@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8">
+  <title>שליחת תלונה אנונימית</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>שליחת תלונה אנונימית</h1>
+  <form action="/submit/complaint" method="POST">
+    <label for="category">תחום התלונה:</label>
+    <select name="category" id="category" required>
+      <option value="אוכל">אוכל</option>
+      <option value="ציוד">ציוד</option>
+      <option value="פקודות">פקודות</option>
+      <option value="אחר">אחר</option>
+    </select>
+
+    <label for="message">תוכן התלונה:</label>
+    <textarea name="message" id="message" required></textarea>
+
+    <button type="submit">שלח</button>
+  </form>
+</body>
+</html>
